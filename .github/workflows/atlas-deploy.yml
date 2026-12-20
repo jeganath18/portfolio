@@ -1,36 +1,70 @@
-
-name: Atlas Deploy
-
+name: Atlas portfolio
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      architecture:
+        description: Preferred architecture
+        type: choice
+        default: arm64
+        options: [arm64, amd64]
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash .github/atlas-check.sh arm64
 
+  arm:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.architecture != 'amd64'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
-
+    outputs:
+      retry: ${{ steps.build.outputs.retry }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Login to GHCR
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-
-      - name: Build image
-        run: docker build -t ghcr.io/${{ github.repository }}:latest .
-
-      - name: Push image
-        run: docker push ghcr.io/${{ github.repository }}:latest
-
-      - name: Deploy to Atlas
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: build
         run: |
-          curl -X POST https://run.atlas.in.net/deploy             -H "Content-Type: application/json"             -d '{
-              "token": "deploy_d7a2b6bcdb46f92d8044e56c7dfff9f5",
-              "domain": "undefined",
-              "image": "ghcr.io/${{ github.repository }}:latest",
-              "name": "${{ github.event.repository.name }}"
-            }'
+          if ! bash .github/atlas-check.sh arm64; then
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::ARM64 build or HTTP check failed. Trying AMD64."
+          fi
+      - if: steps.build.outputs.retry != 'true'
+        run: bash .github/atlas-publish.sh arm64
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  amd:
+    needs: arm
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      (inputs.architecture == 'amd64' || needs.arm.outputs.retry == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash .github/atlas-check.sh amd64
+      - run: bash .github/atlas-publish.sh amd64
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
