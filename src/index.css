@@ -46,7 +46,7 @@ svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .icon-link { min-width: 2.75rem; padding: .4rem; }
 .portrait { padding: .65rem; border-radius: .9rem; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
 .hero-portrait { animation: emerge .8s .12s cubic-bezier(.2,.75,.2,1) both; }
-.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 4.8; object-fit: cover; object-position: center 40%; filter: grayscale(1); border-radius: .5rem; background: #222; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 4.8; object-fit: cover; object-position: center 40%; border-radius: .5rem; background: #222; }
 .portrait figcaption { display: flex; justify-content: space-between; gap: .4rem; color: var(--muted); padding: .7rem .15rem .05rem; font: .63rem var(--mono); letter-spacing: .06em; }
 .section { border-top: 1px solid var(--border); padding-block: clamp(3rem, 7vw, 5.8rem); scroll-margin-top: 1rem; }
 .section h2 { margin-bottom: clamp(1.3rem, 3vw, 2rem); font-size: clamp(2.15rem, 4.7vw, 4.25rem); line-height: 1.02; letter-spacing: -.068em; }
@@ -71,7 +71,7 @@ svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .tags li { border: 1px solid #363636; border-radius: .35rem; color: #c6c6c6; padding: .23rem .42rem; font: .7rem var(--mono); }
 .project-links { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: auto; padding-top: .35rem; }
 .project-links a, .quote a { display: inline-flex; align-items: center; gap: .3rem; font-size: .875rem; font-weight: 650; }
-.project-links a:hover, .quote a:hover, .footer-info p a:hover { text-decoration: underline; text-underline-offset: .24em; }
+.project-links a:hover, .quote a:hover { text-decoration: underline; text-underline-offset: .24em; }
 .timeline { padding: 0; list-style: none; margin: 0; }
 .timeline li { display: grid; grid-template-columns: minmax(8rem, .29fr) 1fr; gap: 1.1rem; padding: 1.45rem 0; }
 .timeline li + li { border-top: 1px solid var(--border); }
@@ -89,8 +89,7 @@ svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .contact-inner .actions { justify-content: flex-end; margin: 0; }
 .site-footer { border-top: 1px solid var(--border); padding-top: 1.7rem; background: #101010; }
 .footer-info { display: flex; justify-content: space-between; align-items: center; gap: .9rem; flex-wrap: wrap; }
-.footer-info p, .tamil { color: var(--muted); font-size: .85rem; line-height: 1.6; }
-.footer-info p a { color: #fff; }
+.tamil { color: var(--muted); font-size: .85rem; line-height: 1.6; }
 .tamil { margin-block: 1rem 2.5rem; }
 .wordmark-frame { overflow: hidden; padding-bottom: .2em; }
 .footer-wordmark { font-weight: 760; font-size: clamp(3rem, 16vw, 13rem); line-height: .88; letter-spacing: -.092em; white-space: nowrap; text-align: center; margin-right: .09em; }

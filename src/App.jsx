@@ -78,6 +78,7 @@ export default function App() {
             <p className="hero-detail">Currently working on human-in-the-loop AI products at Truvara.ai. I also built runatlas, a platform for deploying containers from GitHub.</p>
             <div className="actions">
               <a className="button primary" href="#projects">View projects <FiArrowDown aria-hidden="true" /></a>
+              <a className="button" href={links.resume} target="_blank" rel="noopener noreferrer">View résumé <FiArrowUpRight aria-hidden="true" /></a>
               <a className="button" href={links.linkedin}>LinkedIn <FiArrowUpRight aria-hidden="true" /></a>
             </div>
           </div>
@@ -145,7 +146,6 @@ export default function App() {
       <footer className="site-footer">
         <div className="wrap">
           <div className="footer-info" data-reveal>
-            <p>© Designed &amp; Developed by <a href={links.github}>JX718</a></p>
             <nav aria-label="Social links"><a href={links.github}>Github</a><a href={links.linkedin}>LinkedIn</a><a href={links.instagram}>Instagram</a></nav>
             <a className="icon-link" href="#top" aria-label="Back to top"><FiArrowUp aria-hidden="true" /></a>
           </div>

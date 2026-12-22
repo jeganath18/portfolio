@@ -2,6 +2,7 @@ export const links = {
   email: 'mailto:jeganathb2004@gmail.com',
   github: 'https://github.com/Jeganath18',
   linkedin: 'https://www.linkedin.com/in/jeganathb',
+  resume: 'https://drive.google.com/file/d/1By9Wqna4FIUoWSkVicGQssxKOMwv9w_i/view?usp=sharing',
   instagram: 'https://www.instagram.com/itz_jegan_07/',
   leetcode: 'https://leetcode.com/u/Jeganath1804',
 }
