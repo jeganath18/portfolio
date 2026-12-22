@@ -62,7 +62,9 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header" id="top">
         <div className="wrap header-inner">
-          <a className="brand" href="#top" aria-label="Jeganath B, home">JB<span>.</span></a>
+          <a className="brand" href="#top" aria-label="Jeganath B, home">
+            <img src="/media/jb-mark.svg" alt="" width="36" height="36" />
+          </a>
           <nav aria-label="Main navigation">
             {navigation.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
@@ -75,7 +77,14 @@ export default function App() {
             <p className="eyebrow hero-intro"><span className="signal" /> Software developer · Chennai, India</p>
             <h1 id="hero-title">Jeganath B<span>.</span></h1>
             <p className="hero-lead">I build software from the interface to the infrastructure.</p>
-            <p className="hero-detail">Currently working on human-in-the-loop AI products at Truvara.ai. I also built runatlas, a platform for deploying containers from GitHub.</p>
+            <p className="hero-detail">
+              I work in AI Research and Product Development at{' '}
+              <a className="hero-company" href="https://www.truvara.ai/">
+                <img src="/media/truvara-mark.svg" alt="" width="20" height="20" />
+                Truvara.ai
+              </a>.
+            </p>
+            <p className="hero-detail">I also built runatlas, a platform for deploying containers from GitHub.</p>
             <div className="actions">
               <a className="button primary" href="#projects">View projects <FiArrowDown aria-hidden="true" /></a>
               <a className="button" href={links.resume} target="_blank" rel="noopener noreferrer">View résumé <FiArrowUpRight aria-hidden="true" /></a>
